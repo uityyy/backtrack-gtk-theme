@@ -3,7 +3,7 @@ A GTK3 theme designed to look like the default GTK1 theme. All though the look i
 
 ## Example
 Here is what the theme looks like in practice:
-![Backtrack-Motif with the default palette](Demo-Backtrack-GTK.png)
+![Backtrack-GTK with the default palette](Demo-Backtrack-GTK.png)
 
 ## Limitations
 - Not tested on desktops other than XFCE
