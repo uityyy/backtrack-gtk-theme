@@ -1,0 +1,618 @@
+/* XFWM theme colors */
+.gtkstyle-fallback:selected:not(:focus) {
+        color: @active_titlebar_text;
+        background-color: @active_titlebar;
+}
+
+.gtkstyle-fallback:disabled {
+	color: @inactive_titlebar_text;
+        background-color: @inactive_titlebar;
+}
+
+/* Focus indicators */
+* {
+	outline: 1px solid @text_color;
+	outline-offset: -2px;
+}
+
+/* Text and background color */
+.background, button, buttonbox, calendar.header, .dialog-vbox, frame, menu,
+menubar, notebook, paned, slider, tab:checked, .toolbar {
+	color: @text_color;
+	background-color: @control_bg;
+}
+
+.textview, .view, combobox menu, iconview, list,
+textview text, sidebar treeview, view {
+	color: @text_color;
+	background-color: @view_bg;
+}
+
+entry {
+	color: @entry_text_color;
+	background-color: @entry_bg;
+}
+
+button:hover, menuitem:hover, toolbar button:hover {
+	background-color: @hover_bg;
+}
+
+combobox menuitem:focus, menuitem:checked, levelbar .filled,
+progress, switch:checked, 
+:selected, selection, XfdesktopIconView.label:selected {
+	color: @selected_text;
+	background-color: @selected_bg;
+}
+
+button:checked, calendar.highlight, progressbar, switch,
+scrollbar, tab, tab:not(:checked) button {
+        background-color: @pressed_bg;
+}
+
+check:indeterminate {
+	background-color: shade(@pressed_bg, 0.9)
+}
+
+*:disabled {
+	color: @disabled_text;
+	text-shadow: 1px 1px 0 @illumination;
+}
+
+tooltip {
+	border: 1px solid @border_color;
+}
+
+tooltip.background {
+	background-color: #ffff50;
+}
+
+.rubberband, XfdesktopIconView .rubberband {
+	background-color: alpha(@selected_bg, .3);
+	border: 1px solid @selected_bg;
+}
+
+button.link label {
+	text-decoration: underline;
+}
+
+button.link:not(:disabled) label {
+	color: @selected_bg;
+}
+
+/* Sizes and margins */
+menu check {
+	min-width: 5px;
+	min-height: 5px;
+}
+
+menu radio {
+	min-width: 7px;
+	min-height: 7px;
+}
+
+button, entry, menu arrow, slider, tab {
+	min-width: 10px;
+	min-height: 10px;
+}
+
+check, combobox entry + button arrow, expander arrow:checked {
+	min-width: 11px;
+	min-height: 11px;
+}
+
+scrollbar button {
+	min-width: 12px;
+	min-height: 12px;
+}
+
+progressbar, scrollbar, trough {
+	min-width: 14px;
+	min-height: 14px;
+}
+
+radio {
+	min-width: 16px;
+	min-height: 16px;
+}
+
+switch {
+	min-width: 50px;
+	min-height: 25px;
+}
+
+levelbar trough, progressbar {
+	padding: 1px;
+}
+
+button, entry, menuitem, tab, tab label {
+	padding: 2px;
+}
+
+combobox entry + button {
+	margin: 0 0 0 1px;
+}
+
+button, checkbutton, radiobutton, scale, separator, stackswitcher button {
+	margin: 3px;
+}
+
+treeview button, .xfce4-panel button {
+	margin: 0px;
+}
+
+toolbar button {
+	margin: 1px 0;
+	padding: 6px;
+}
+
+progressbar.vertical progress, .levelbar.vertical .filled {
+	min-width: 12px;
+}
+
+progressbar.horizontal progress, .levelbar.horizontal .filled {
+	min-height: 12px;
+}
+
+scale.horizontal trough {
+	padding: 0 10px;
+}
+scale.vertical trough {
+	padding: 10px 0;
+}
+scale.horizontal slider {
+	min-width: 15px;
+	margin: 1px 0;
+}
+scale.vertical slider {
+	min-height: 15px;
+	margin: 0 1px;
+}
+
+scrollbar button:not(.flat) {
+	border: 0px;
+	margin: 0px;
+	padding: 0px;
+}
+
+combobox menuitem {
+	margin: 0 4px;
+	padding: 0;
+}
+
+stackswitcher button {
+	padding: 4px;
+}
+
+filechooser {
+	margin: 6px;
+}
+
+/* Borders and outlines */
+notebook.frame {
+	padding: 3px; /* padding on notebook.frame allows taller focused tabs */
+}
+
+frame.border-groove {
+	border: 2px groove shade(@control_bg, 0.7);
+}
+
+frame.border-ridge {
+	border: 2px ridge shade(@control_bg, 0.7);
+}
+
+button, #applicationmenu-button, calendar, calendar.header, check,
+frame.border-outset, #launcher-arrow, menu, menubar,
+menuitem:hover, notebook.frame stack, slider, switch, tab, toolbar,
+toolbar button:hover {
+	border: 1px solid;
+	border-color: @illumination @border_color @border_color @illumination;
+	box-shadow: -1px -1px 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset;
+}
+
+button.flat, menuitem, notebook tab > box, toolbar combobox button {
+	border: 1px solid transparent;
+	box-shadow: none;
+} 
+
+button:hover, menuitem:hover, toolbar button:hover {
+	box-shadow: -1px -1px 0 0 shade(@hover_bg, 0.7) inset, 1px 1px 0 0 @hover_bg inset;
+}
+
+button:checked, check:checked,
+entry, frame.border-inset, levelbar trough, iconview, list, progressbar,
+scale trough, notebook.xfce4-terminal-notebook, scrollbar, scrolledwindow,
+switch {
+	border: 1px solid;
+	border-color: @shadow @illumination @illumination @shadow;
+	box-shadow: 1px 1px 0 0 @border_color inset;
+}
+
+scrolledwindow > scrollbar.vertical {
+	border-width: 0 0 0 1px;
+}
+
+scrolledwindow > scrollbar.horizontal {
+	border-width: 1px 0 0 0;
+}
+
+progress, levelbar .filled {
+        border: 1px outset shade(@selected_bg, 0.9);
+}
+
+button:focus,
+scale:focus, switch slider:focus {
+	outline: 0px;
+	border-color: @border_color;
+	box-shadow: -2px -2px 0 0 @shadow inset, 2px 2px 0 0 @control_bg inset, 
+			1px 1px 0 0 @illumination inset, -1px -1px 0 0 @border_color inset;
+}
+
+button:checked:focus {
+	border-color: @border_color;
+	box-shadow: 2px 2px 0 0 @shadow inset, 1px 1px 0 0 @border_color inset;
+}
+
+entry:focus {
+	border-color: @border_color;
+}
+
+button:active, button:focus:active, .xfce4-panel button:active {
+	border: 1px solid @border_color;
+	box-shadow: 2px 2px 0 0 @border_color inset, -1px -1px 0 0 @illumination inset,
+			1px 1px 0 0 @shadow inset;
+}
+
+button.default {
+	box-shadow: -1px -1px 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset,
+		-6px -6px 0 0 @shadow, 5px -6px 0 0 @shadow, -6px 5px 0 0 @shadow,
+     5px 5px 0 0 @illumination, 5px -5px 0 0 @illumination, -5px 5px 0 0 @illumination,
+     -5px -5px 0 0 @border_color, 4px -5px 0 0 @border_color, -5px 4px 0 0 @border_color,
+     -4px -4px 0 0 @control_bg, 4px -4px 0 0 @control_bg,
+     4px 4px 0 0 @control_bg, -4px 4px 0 0 @control_bg;
+}
+
+button.default:focus {
+	box-shadow: -6px -6px 0 0 @shadow, 5px -6px 0 0 @shadow, -6px 5px 0 0 @shadow,
+     5px 5px 0 0 @illumination, 5px -5px 0 0 @illumination, -5px 5px 0 0 @illumination,
+     -5px -5px 0 0 @border_color, 4px -5px 0 0 @border_color, -5px 4px 0 0 @border_color,
+     -4px -4px 0 0 @control_bg, 4px -4px 0 0 @control_bg,
+     4px 4px 0 0 @control_bg, -4px 4px 0 0 @control_bg,
+		-2px -2px 0 0 @shadow inset, 2px 2px 0 0 @control_bg inset, 
+		1px 1px 0 0 @illumination inset, -1px -1px 0 0 @border_color inset;
+}
+
+button.default:focus:active {
+	border: 1px solid @border_color;
+	box-shadow: 2px 2px 0 0 @border_color inset, -1px -1px 0 0 @illumination inset,
+			1px 1px 0 0 @shadow inset,
+		-6px -6px 0 0 @shadow, 5px -6px 0 0 @shadow, -6px 5px 0 0 @shadow,
+     5px 5px 0 0 @illumination, 5px -5px 0 0 @illumination, -5px 5px 0 0 @illumination,
+     -5px -5px 0 0 @border_color, 4px -5px 0 0 @border_color, -5px 4px 0 0 @border_color,
+     -4px -4px 0 0 @control_bg, 4px -4px 0 0 @control_bg,
+     4px 4px 0 0 @control_bg, -4px 4px 0 0 @control_bg;
+}
+
+
+checkbutton:focus, entry:focus, label:focus, radiobutton:focus {
+	outline: 1px solid @text_color;
+}
+
+button:active, .xfce4-panel button:active, check:checked {
+	background-color: @pressed_bg;
+}
+
+stack, tab {
+	border-radius: 1px;
+}
+
+header.top tab {
+	border-bottom: 2px solid transparent;
+	box-shadow: -1px 0 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset;
+}
+header.bottom tab {
+	border-top:none;
+}
+header.left tab {
+	border-right:none;
+	box-shadow: 0 -1px 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset;
+}
+header.right tab {
+	border-left:none;
+}
+
+header.top tab:checked {
+	margin: -2px 0 -1px;
+}
+header.bottom tab:checked {
+	margin: -2px 0 -2px;
+}
+header.left tab:checked {
+	margin: 0 -2px 0 -1px;
+}
+header.right tab:checked {
+	margin: 0 -2px 0 -2px;
+} 
+ 
+combobox menu {
+	border: 1px solid @border_color;
+	padding: 4px 0;
+}
+
+combobox menuitem, combobox menuitem:selected, combobox menuitem:hover {
+	border: 0;
+	box-shadow: none;
+}
+
+combobox menuitem:selected, combobox menuitem:hover {
+	color: @selected_text;
+	background-color: @selected_bg;
+}
+
+switch:checked {
+	border: 1px solid @border_color;
+	box-shadow: -1px -1px 0 0  shade(@selected_bg, 1.3) inset,
+			1px 1px 0 0 shade(@selected_bg, 0.7) inset;
+}
+
+check, radio {
+	margin: 3px;
+}
+
+separator {
+	border: 1px solid;
+	border-color: @border_color @illumination @illumination @border_color;
+}
+
+toolbar separator {
+	border: 1px inset @shadow;
+	margin: 8px;
+}
+
+paned separator {
+	border: 1px solid;
+	border-color: @illumination @border_color @border_color @illumination;
+}
+
+/* Icons */
+radio {
+	border: 0px;
+	background-size: 100% 100%;
+	background-image: url("radio.png");
+}
+
+menu radio {
+	background-image: url("radio-small.png");
+	background-size: 7px 7px;
+	background-repeat: no-repeat;
+}
+
+radio:checked {
+	background-image: url("radio-checked.png");
+}
+
+menu radio:checked {
+	background-image: url("radio-checked-small.png");
+}
+
+radio:indeterminate, menu radio:indeterminate {
+	background-image: url("radio-indeterminate.png");
+}
+
+scrollbar.vertical button.up {
+	box-shadow: 1px 0 0 0 @border_color inset;
+	background: linear-gradient(-61deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
+		linear-gradient(transparent 89%, @border_color 89%),
+		linear-gradient(61deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%);
+	margin: 1px 0;
+}
+
+scrollbar.vertical button.down {
+	box-shadow: 1px 0 0 0 @border_color inset;
+	background: linear-gradient(@illumination 11%, transparent 11%),
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
+                linear-gradient(245deg, @control_bg 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%);
+	margin: 1px 0;
+}
+
+scrollbar.vertical button.up:active {
+	background: linear-gradient(-61deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
+		linear-gradient(transparent 89%, @illumination 89%),
+		linear-gradient(61deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%);
+}
+
+scrollbar.vertical button.down:active, combobox entry + button:checked arrow {
+	background: linear-gradient(@shadow 9%, @border_color 9%, @border_color 18%, transparent 18%),
+		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
+		linear-gradient(245deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%);
+}
+
+scrollbar.horizontal button.up {
+	box-shadow: 0 1px 0 0 @border_color inset;
+        background:
+                linear-gradient(-25deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
+		linear-gradient(-155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @pressed_bg 72%),
+                linear-gradient(90deg, @control_bg 80%, @shadow 80%, @shadow 89%, @border_color 89%);
+        margin: 0 1px;
+}
+
+scrollbar.horizontal button.down {
+	box-shadow: 0 1px 0 0 @border_color inset;
+        background:
+                linear-gradient(25deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
+		linear-gradient(155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @pressed_bg 72%),
+                linear-gradient(-90deg, @control_bg 89%, @illumination 89%);
+        margin: 0 1px;
+}
+
+scrollbar.horizontal button.up:active {
+        background:
+                linear-gradient(-25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
+		linear-gradient(-155deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
+                linear-gradient(90deg, @control_bg 89%, @illumination 89%);
+}
+
+scrollbar.horizontal button.down:active {
+        background:
+                linear-gradient(25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
+		linear-gradient(155deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
+                linear-gradient(-90deg, @control_bg 80%, @border_color 80%, @border_color 89%, @shadow 89%);
+}
+
+combobox arrow {
+	margin: 8px;
+	min-width: 10px;
+	min-height: 7px;
+	box-shadow: -2px -2px 0 0 @border_color inset, 1px 1px 0 0 @illumination inset, -1px -1px 0 0 @shadow inset;
+	background: none;
+}
+
+combobox entry + button arrow, expander arrow:checked {
+	margin: 3px 1px;
+	box-shadow: none;
+	background: linear-gradient(@illumination 10%, transparent 10%),
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @control_bg 72%),
+                linear-gradient(245deg, @control_bg 66%, @illumination 62%, @illumination 72%, @control_bg 72%);
+	background-size: 11px 11px;
+	background-position: center center;
+	background-repeat: no-repeat;
+} 
+
+combobox entry + button:hover arrow {
+	background: linear-gradient(@illumination 10%, transparent 10%),
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg 72%),
+                linear-gradient(245deg, @control_bg 66%, @illumination 62%, @illumination 72%, @hover_bg 72%);
+	background-size: 11px 11px;
+	background-position: center center;
+	background-repeat: no-repeat;
+} 
+
+toolbar combobox arrow, toolbar combobox entry + button arrow {
+	box-shadow: none;
+	background: linear-gradient(@shadow 9%, @border_color 9%, @border_color 18%, transparent 18%),
+		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @control_bg 72%),
+		linear-gradient(245deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @control_bg 72%);
+	background-size: 11px 11px;
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+
+toolbar combobox button:hover arrow, toolbar combobox entry + button:hover arrow {
+	background: linear-gradient(@shadow 9%, @border_color 9%, @border_color 18%, transparent 18%),
+		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @hover_bg 72%),
+		linear-gradient(245deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg 72%);
+	background-size: 11px 11px;
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+
+toolbar combobox button:checked arrow {
+	background: linear-gradient(@illumination 11%, transparent 11%),
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
+                linear-gradient(245deg, @pressed_bg 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%);
+	background-size: 11px 11px;
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+
+toolbar :disabled {
+	-gtk-icon-effect: dim;
+}
+
+menuitem arrow:dir(rtl) {
+	background-image: url("left.png")
+}
+
+expander arrow, menuitem arrow:dir(ltr) {
+        background:
+                linear-gradient(25deg, transparent 66%, @illumination 66%, @illumination 72%, @control_bg 72%),
+                linear-gradient(155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @control_bg 72%),
+                linear-gradient(-90deg, @control_bg 89%, @illumination 89%);
+	background-size: 10px 10px;
+	background-position: center center;
+	background-repeat: no-repeat;
+        margin: 0 1px;
+}
+
+
+menuitem:hover > arrow:dir(ltr) {
+        background:
+                linear-gradient(25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg 72%),
+                linear-gradient(155deg, transparent 66%, @illumination 66%, @illumination 72%, @hover_bg 72%),
+                linear-gradient(-90deg, @control_bg 80%, @border_color 80%, @border_color 89%, @shadow 89%);
+	background-size: 10px 10px;
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+
+spinner:checked {
+	animation: spin;
+}
+
+arrow, check, radio, scrollbar.vertical button.up, 
+scrollbar.vertical button.up:checked, scrollbar.vertical button.down,
+scrollbar.vertical button.down:checked, scrollbar.horizontal button.up,
+scrollbar.horizontal button.up:checked, scrollbar.horizontal button.down,
+scrollbar.horizontal button.down:checked {
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: 12px 12px;
+	-gtk-icon-source: none;
+}
+
+
+/* XFCE panel */
+.xfce4-panel.horizontal {
+	box-shadow: 0 2px 0 0 @illumination inset,
+		0 -2px 0 0 @border_color inset;
+}
+
+.xfce4-panel.vertical, .xfce4-panel.deskbar {
+	box-shadow: 2px 0 0 0 @illumination inset,
+		-2px 0 0 0 @border_color inset;
+}
+
+.xfce4-panel.horizontal box {
+	border-top: 2px solid transparent;
+	border-bottom: 2px solid transparent;
+}
+
+.xfce4-panel.vertical box, .xfce4-panel.deskbar box {
+	border-left: 2px solid transparent;
+	border-right: 2px solid transparent;
+}
+
+#tasklist-2 box { border: 0px; }
+
+#XfcePanelWindowWrapper {
+	box-shadow: none;
+}
+
+#systray-1 box, #systray-2 box, #systray-3 box, #systray-4 box,
+#systray-5 box, #systray-6 box, #systray-7 box, #systray-8 box,
+#systray-9 box, #systray-10 box, #systray-12 box, #systray-13 box,
+#systray-14 box, #systray-15 box, #systray-16 box, #systray-17 box,
+#systray-18 box, #systray-19 box, #systray-20 box {
+	margin-top: -2px;
+}
+
+.xfce4-panel #clock-button {
+	margin: 2px;
+}
+
+.xfce4-panel.horizontal #showdesktop-button {
+	border-left: 0px;
+	border-bottom: 2px solid @border_color;
+}
+
+.xfce4-panel.vertical #showdesktop-button, .xfce4-panel.deskbar #showdesktop-button {
+	border-top: 0px;
+	border-right: 2px solid @border_color;
+}
+
+#launcher-arrow {
+	margin: 0px 1px 0 1px;
+}
+
+#applicationmenu-button {
+	margin-right: 2px;
+}
