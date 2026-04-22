@@ -132,7 +132,7 @@ combobox entry + button {
 	margin: 0 0 0 1px;
 }
 
-button, checkbutton, radiobutton, scale, separator, stackswitcher button {
+buttonbox button, checkbutton, radiobutton, scale, separator, stackswitcher button {
 	margin: 3px;
 }
 
