@@ -1,3 +1,7 @@
+/* Overide border_color to always very dark regardless of palette
+   to preserve a GTK-style sharp contrast */
+@define-color border_color #000; 
+
 /* XFWM theme colors */
 .gtkstyle-fallback:selected:not(:focus) {
         color: @active_titlebar_text;
