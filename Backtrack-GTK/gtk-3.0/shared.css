@@ -1,3 +1,7 @@
+/* Overide border_color to always very dark regardless of palette
+   to preserve a GTK-style sharp contrast */
+@define-color border_color #000; 
+
 /* XFWM theme colors */
 .gtkstyle-fallback:selected:not(:focus) {
         color: @active_titlebar_text;
@@ -16,7 +20,8 @@
 }
 
 /* Text and background color */
-.background, button, buttonbox, calendar.header, .dialog-vbox, frame, menu,
+/* Node: do not style .dialog-vbox or you will break xfce4-screenshooter */
+.background, button, buttonbox, calendar.header, frame, menu,
 menubar, notebook, paned, slider, tab:checked, .toolbar {
 	color: @text_color;
 	background-color: @control_bg;
@@ -132,8 +137,12 @@ combobox entry + button {
 	margin: 0 0 0 1px;
 }
 
-button, checkbutton, radiobutton, scale, separator, stackswitcher button {
+checkbutton, radiobutton, scale, separator, stackswitcher button {
 	margin: 3px;
+}
+
+buttonbox button {
+	margin: 5px;
 }
 
 treeview button, .xfce4-panel button {
@@ -200,8 +209,9 @@ frame.border-ridge {
 	border: 2px ridge shade(@control_bg, 0.7);
 }
 
+/* Add #launcher-arrow if you want basic 3D qucklaunch buttons */
 button, #applicationmenu-button, calendar, calendar.header, check,
-frame.border-outset, #launcher-arrow, menu, menubar,
+frame.border-outset,  menu, menubar,
 menuitem:hover, notebook.frame stack, slider, switch, tab, toolbar,
 toolbar button:hover {
 	border: 1px solid;
@@ -256,7 +266,8 @@ entry:focus {
 	border-color: @border_color;
 }
 
-button:active, button:focus:active, .xfce4-panel button:active {
+button:active, button:focus:active, .xfce4-panel button:active,
+#applicationmenu-button:checked, #launcher-arrow:active {
 	border: 1px solid @border_color;
 	box-shadow: 2px 2px 0 0 @border_color inset, -1px -1px 0 0 @illumination inset,
 			1px 1px 0 0 @shadow inset;
@@ -562,13 +573,15 @@ scrollbar.horizontal button.down:checked {
 
 /* XFCE panel */
 .xfce4-panel.horizontal {
-	box-shadow: 0 2px 0 0 @illumination inset,
-		0 -2px 0 0 @border_color inset;
+	box-shadow: 0 1px 0 0 @illumination inset,
+		0 -2px 0 0 @shadow inset,
+		0 -1px 0 0 @border_color inset;
 }
 
 .xfce4-panel.vertical, .xfce4-panel.deskbar {
-	box-shadow: 2px 0 0 0 @illumination inset,
-		-2px 0 0 0 @border_color inset;
+	box-shadow: 1px 0 0 0 @illumination inset,
+		-2px 0 0 0 @shadow inset,
+		-1px 0 0 0 @border_color inset;
 }
 
 .xfce4-panel.horizontal box {
@@ -577,8 +590,8 @@ scrollbar.horizontal button.down:checked {
 }
 
 .xfce4-panel.vertical box, .xfce4-panel.deskbar box {
-	border-left: 2px solid transparent;
-	border-right: 2px solid transparent;
+	border-left: 1px solid transparent;
+	border-right: 1px solid transparent;
 }
 
 #tasklist-2 box { border: 0px; }
@@ -601,18 +614,50 @@ scrollbar.horizontal button.down:checked {
 
 .xfce4-panel.horizontal #showdesktop-button {
 	border-left: 0px;
-	border-bottom: 2px solid @border_color;
+	box-shadow: 0 -1px 0 0 @shadow inset;
+	border-bottom: 1px solid @border_color;
 }
 
 .xfce4-panel.vertical #showdesktop-button, .xfce4-panel.deskbar #showdesktop-button {
 	border-top: 0px;
-	border-right: 2px solid @border_color;
+	box-shadow: -1px 0 0 0 @shadow inset;
+	border-right: 1px solid @border_color;
 }
 
 #launcher-arrow {
-	margin: 0px 1px 0 1px;
+	margin: 1px; /*0px 1px 0 1px;*/
+}
+
+/* Uncommend this if you want a flat start menu */
+/*
+.xfce4-panel.horizontal #applicationmenu-button {
+	margin-right: 2px;
+	box-shadow: 0 -1px 0 0 @shadow inset;
+	border-color: @illumination transparent @border_color transparent;
+}
+
+.xfce4-panel.vertical #applicationmenu-button,
+.xfce4-panel.deskbar #applicationmenu-button {
+	margin-bottom: 2px;
+	box-shadow: -1px 0 0 0 @shadow inset;
+	border-color: transparent @border_color transparent @illumination;
+}
+*/
+
+/* Uncomment for Red Hat 6-style launcher tiles */
+/*#applicationmenu-button, #launcher-arrow {
+	border-color: @shadow @border_color @border_color @shadow;
+	box-shadow: 1px 1px 0 0 @control_bg inset, -1px -1px 0 0 shade(@shadow, 0.7) inset;
+	background: url("RandomGimpMud.png");
+	background-size: 100% 100%;
+
+}
+
+#applicationmenu-button:checked, #launcher-arrow:active {
+	box-shadow: 1px 1px 0 0 @border_color inset, -1px -1px 0 0 @control_bg inset;
 }
 
 #applicationmenu-button {
-	margin-right: 2px;
-}
+	padding: 6px;
+	margin-top: 2px;
+}*/
