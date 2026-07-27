@@ -14,12 +14,12 @@
 }
 
 /* Magic color names that Thunar uses */
-@define-color theme_selected_bg_color @selected_bg;
-@define-color theme_unfocused_selected_bg_color @selected_bg;
+@define-color theme_selected_bg_color @selected_bg_color;
+@define-color theme_unfocused_selected_bg_color @selected_bg_color;
 
 /* Focus indicators + disable symbolic icons */
 * {
-	outline: 1px solid @text_color;
+	outline: 1px solid @fg_color;
 	outline-offset: -2px;
 	-gtk-icon-style: regular;
 }
@@ -28,43 +28,43 @@
 /* Node: do not style .dialog-vbox or you will break xfce4-screenshooter */
 .background, button, buttonbox, calendar.header, frame, menu,
 menubar, notebook, paned, slider, tab:checked, .toolbar {
-	color: @text_color;
-	background-color: @control_bg;
+	color: @fg_color;
+	background-color: @bg_color;
 }
 
 .textview, .view, combobox menu, iconview, list,
 textview text, sidebar treeview, view {
-	color: @text_color;
-	background-color: @view_bg;
+	color: @fg_color;
+	background-color: @base_color;
 }
 
 entry {
-	color: @entry_text_color;
-	background-color: @entry_bg;
+	color: @entry_fg_color;
+	background-color: @entry_bg_color;
 }
 
 button:hover, menuitem:hover, toolbar button:hover {
-	background-color: @hover_bg;
+	background-color: @hover_bg_color;
 }
 
 combobox menuitem:focus, menuitem:checked, levelbar .filled,
 progress, switch:checked, 
 :selected, selection, XfdesktopIconView.label:selected {
-	color: @selected_text;
-	background-color: @selected_bg;
+	color: @selected_fg_color;
+	background-color: @selected_bg_color;
 }
 
 button:checked, calendar.highlight, progressbar, switch,
 scrollbar, tab, tab:not(:checked) button {
-        background-color: @pressed_bg;
+        background-color: @active_bg_color;
 }
 
 check:indeterminate {
-	background-color: shade(@pressed_bg, 0.9)
+	background-color: shade(@active_bg_color, 0.9)
 }
 
 *:disabled {
-	color: @disabled_text;
+	color: @insensitive_fg_color;
 	text-shadow: 1px 1px 0 @illumination;
 }
 
@@ -77,8 +77,8 @@ tooltip.background {
 }
 
 .rubberband, XfdesktopIconView .rubberband {
-	background-color: alpha(@selected_bg, .3);
-	border: 1px solid @selected_bg;
+	background-color: alpha(@selected_bg_color, .3);
+	border: 1px solid @selected_bg_color;
 }
 
 button.link label {
@@ -86,7 +86,7 @@ button.link label {
 }
 
 button.link:not(:disabled) label {
-	color: @selected_bg;
+	color: @selected_bg_color;
 }
 
 /* Sizes and margins */
@@ -207,11 +207,11 @@ notebook.frame {
 }
 
 frame.border-groove {
-	border: 2px groove shade(@control_bg, 0.7);
+	border: 2px groove shade(@bg_color, 0.7);
 }
 
 frame.border-ridge {
-	border: 2px ridge shade(@control_bg, 0.7);
+	border: 2px ridge shade(@bg_color, 0.7);
 }
 
 /* Add #launcher-arrow if you want basic 3D qucklaunch buttons */
@@ -221,7 +221,7 @@ menuitem:hover, notebook.frame stack, slider, switch, tab, toolbar,
 toolbar button:hover {
 	border: 1px solid;
 	border-color: @illumination @border_color @border_color @illumination;
-	box-shadow: -1px -1px 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset;
+	box-shadow: -1px -1px 0 0 @shadow inset, 1px 1px 0 0 @bg_color inset;
 }
 
 button.flat, menuitem, notebook tab > box, toolbar combobox button {
@@ -230,7 +230,7 @@ button.flat, menuitem, notebook tab > box, toolbar combobox button {
 } 
 
 button:hover, menuitem:hover, toolbar button:hover {
-	box-shadow: -1px -1px 0 0 shade(@hover_bg, 0.7) inset, 1px 1px 0 0 @hover_bg inset;
+	box-shadow: -1px -1px 0 0 shade(@hover_bg_color, 0.7) inset, 1px 1px 0 0 @hover_bg_color inset;
 }
 
 button:checked, check:checked,
@@ -251,14 +251,14 @@ scrolledwindow > scrollbar.horizontal {
 }
 
 progress, levelbar .filled {
-        border: 1px outset shade(@selected_bg, 0.9);
+        border: 1px outset shade(@selected_bg_color, 0.9);
 }
 
 button:focus,
 scale:focus, switch slider:focus {
 	outline: 0px;
 	border-color: @border_color;
-	box-shadow: -2px -2px 0 0 @shadow inset, 2px 2px 0 0 @control_bg inset, 
+	box-shadow: -2px -2px 0 0 @shadow inset, 2px 2px 0 0 @bg_color inset, 
 			1px 1px 0 0 @illumination inset, -1px -1px 0 0 @border_color inset;
 }
 
@@ -279,21 +279,21 @@ button:active, button:focus:active, .xfce4-panel button:active,
 }
 
 button.default {
-	box-shadow: -1px -1px 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset,
+	box-shadow: -1px -1px 0 0 @shadow inset, 1px 1px 0 0 @bg_color inset,
 		-6px -6px 0 0 @shadow, 5px -6px 0 0 @shadow, -6px 5px 0 0 @shadow,
      5px 5px 0 0 @illumination, 5px -5px 0 0 @illumination, -5px 5px 0 0 @illumination,
      -5px -5px 0 0 @border_color, 4px -5px 0 0 @border_color, -5px 4px 0 0 @border_color,
-     -4px -4px 0 0 @control_bg, 4px -4px 0 0 @control_bg,
-     4px 4px 0 0 @control_bg, -4px 4px 0 0 @control_bg;
+     -4px -4px 0 0 @bg_color, 4px -4px 0 0 @bg_color,
+     4px 4px 0 0 @bg_color, -4px 4px 0 0 @bg_color;
 }
 
 button.default:focus {
 	box-shadow: -6px -6px 0 0 @shadow, 5px -6px 0 0 @shadow, -6px 5px 0 0 @shadow,
      5px 5px 0 0 @illumination, 5px -5px 0 0 @illumination, -5px 5px 0 0 @illumination,
      -5px -5px 0 0 @border_color, 4px -5px 0 0 @border_color, -5px 4px 0 0 @border_color,
-     -4px -4px 0 0 @control_bg, 4px -4px 0 0 @control_bg,
-     4px 4px 0 0 @control_bg, -4px 4px 0 0 @control_bg,
-		-2px -2px 0 0 @shadow inset, 2px 2px 0 0 @control_bg inset, 
+     -4px -4px 0 0 @bg_color, 4px -4px 0 0 @bg_color,
+     4px 4px 0 0 @bg_color, -4px 4px 0 0 @bg_color,
+		-2px -2px 0 0 @shadow inset, 2px 2px 0 0 @bg_color inset, 
 		1px 1px 0 0 @illumination inset, -1px -1px 0 0 @border_color inset;
 }
 
@@ -304,17 +304,17 @@ button.default:focus:active {
 		-6px -6px 0 0 @shadow, 5px -6px 0 0 @shadow, -6px 5px 0 0 @shadow,
      5px 5px 0 0 @illumination, 5px -5px 0 0 @illumination, -5px 5px 0 0 @illumination,
      -5px -5px 0 0 @border_color, 4px -5px 0 0 @border_color, -5px 4px 0 0 @border_color,
-     -4px -4px 0 0 @control_bg, 4px -4px 0 0 @control_bg,
-     4px 4px 0 0 @control_bg, -4px 4px 0 0 @control_bg;
+     -4px -4px 0 0 @bg_color, 4px -4px 0 0 @bg_color,
+     4px 4px 0 0 @bg_color, -4px 4px 0 0 @bg_color;
 }
 
 
 checkbutton:focus, entry:focus, label:focus, radiobutton:focus {
-	outline: 1px solid @text_color;
+	outline: 1px solid @fg_color;
 }
 
 button:active, .xfce4-panel button:active, check:checked {
-	background-color: @pressed_bg;
+	background-color: @active_bg_color;
 }
 
 stack, tab {
@@ -323,14 +323,14 @@ stack, tab {
 
 header.top tab {
 	border-bottom: 2px solid transparent;
-	box-shadow: -1px 0 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset;
+	box-shadow: -1px 0 0 0 @shadow inset, 1px 1px 0 0 @bg_color inset;
 }
 header.bottom tab {
 	border-top:none;
 }
 header.left tab {
 	border-right:none;
-	box-shadow: 0 -1px 0 0 @shadow inset, 1px 1px 0 0 @control_bg inset;
+	box-shadow: 0 -1px 0 0 @shadow inset, 1px 1px 0 0 @bg_color inset;
 }
 header.right tab {
 	border-left:none;
@@ -360,14 +360,14 @@ combobox menuitem, combobox menuitem:selected, combobox menuitem:hover {
 }
 
 combobox menuitem:selected, combobox menuitem:hover {
-	color: @selected_text;
-	background-color: @selected_bg;
+	color: @selected_fg_color;
+	background-color: @selected_bg_color;
 }
 
 switch:checked {
 	border: 1px solid @border_color;
-	box-shadow: -1px -1px 0 0  shade(@selected_bg, 1.3) inset,
-			1px 1px 0 0 shade(@selected_bg, 0.7) inset;
+	box-shadow: -1px -1px 0 0  shade(@selected_bg_color, 1.3) inset,
+			1px 1px 0 0 shade(@selected_bg_color, 0.7) inset;
 }
 
 check, radio {
@@ -416,62 +416,62 @@ radio:indeterminate, menu radio:indeterminate {
 
 scrollbar.vertical button.up {
 	box-shadow: 1px 0 0 0 @border_color inset;
-	background: linear-gradient(-61deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
+	background: linear-gradient(-61deg, transparent 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%),
 		linear-gradient(transparent 89%, @border_color 89%),
-		linear-gradient(61deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%);
+		linear-gradient(61deg, @bg_color 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @active_bg_color 72%);
 	margin: 1px 0;
 }
 
 scrollbar.vertical button.down {
 	box-shadow: 1px 0 0 0 @border_color inset;
 	background: linear-gradient(@illumination 11%, transparent 11%),
-                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
-                linear-gradient(245deg, @control_bg 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%);
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @active_bg_color 72%),
+                linear-gradient(245deg, @bg_color 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%);
 	margin: 1px 0;
 }
 
 scrollbar.vertical button.up:active {
-	background: linear-gradient(-61deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
+	background: linear-gradient(-61deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @active_bg_color 72%),
 		linear-gradient(transparent 89%, @illumination 89%),
-		linear-gradient(61deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%);
+		linear-gradient(61deg, transparent 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%);
 }
 
 scrollbar.vertical button.down:active, combobox entry + button:checked arrow {
 	background: linear-gradient(@shadow 9%, @border_color 9%, @border_color 18%, transparent 18%),
-		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
-		linear-gradient(245deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%);
+		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%),
+		linear-gradient(245deg, @bg_color 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @active_bg_color 72%);
 }
 
 scrollbar.horizontal button.up {
 	box-shadow: 0 1px 0 0 @border_color inset;
         background:
-                linear-gradient(-25deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
-		linear-gradient(-155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @pressed_bg 72%),
-                linear-gradient(90deg, @control_bg 80%, @shadow 80%, @shadow 89%, @border_color 89%);
+                linear-gradient(-25deg, transparent 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%),
+		linear-gradient(-155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @active_bg_color 72%),
+                linear-gradient(90deg, @bg_color 80%, @shadow 80%, @shadow 89%, @border_color 89%);
         margin: 0 1px;
 }
 
 scrollbar.horizontal button.down {
 	box-shadow: 0 1px 0 0 @border_color inset;
         background:
-                linear-gradient(25deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
-		linear-gradient(155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @pressed_bg 72%),
-                linear-gradient(-90deg, @control_bg 89%, @illumination 89%);
+                linear-gradient(25deg, transparent 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%),
+		linear-gradient(155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @active_bg_color 72%),
+                linear-gradient(-90deg, @bg_color 89%, @illumination 89%);
         margin: 0 1px;
 }
 
 scrollbar.horizontal button.up:active {
         background:
-                linear-gradient(-25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
-		linear-gradient(-155deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
-                linear-gradient(90deg, @control_bg 89%, @illumination 89%);
+                linear-gradient(-25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @active_bg_color 72%),
+		linear-gradient(-155deg, transparent 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%),
+                linear-gradient(90deg, @bg_color 89%, @illumination 89%);
 }
 
 scrollbar.horizontal button.down:active {
         background:
-                linear-gradient(25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
-		linear-gradient(155deg, transparent 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%),
-                linear-gradient(-90deg, @control_bg 80%, @border_color 80%, @border_color 89%, @shadow 89%);
+                linear-gradient(25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @active_bg_color 72%),
+		linear-gradient(155deg, transparent 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%),
+                linear-gradient(-90deg, @bg_color 80%, @border_color 80%, @border_color 89%, @shadow 89%);
 }
 
 combobox arrow {
@@ -486,8 +486,8 @@ combobox entry + button arrow, expander arrow:checked {
 	margin: 3px 1px;
 	box-shadow: none;
 	background: linear-gradient(@illumination 10%, transparent 10%),
-                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @control_bg 72%),
-                linear-gradient(245deg, @control_bg 66%, @illumination 62%, @illumination 72%, @control_bg 72%);
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @bg_color 72%),
+                linear-gradient(245deg, @bg_color 66%, @illumination 62%, @illumination 72%, @bg_color 72%);
 	background-size: 11px 11px;
 	background-position: center center;
 	background-repeat: no-repeat;
@@ -495,8 +495,8 @@ combobox entry + button arrow, expander arrow:checked {
 
 combobox entry + button:hover arrow {
 	background: linear-gradient(@illumination 10%, transparent 10%),
-                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg 72%),
-                linear-gradient(245deg, @control_bg 66%, @illumination 62%, @illumination 72%, @hover_bg 72%);
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg_color 72%),
+                linear-gradient(245deg, @bg_color 66%, @illumination 62%, @illumination 72%, @hover_bg_color 72%);
 	background-size: 11px 11px;
 	background-position: center center;
 	background-repeat: no-repeat;
@@ -505,8 +505,8 @@ combobox entry + button:hover arrow {
 toolbar combobox arrow, toolbar combobox entry + button arrow {
 	box-shadow: none;
 	background: linear-gradient(@shadow 9%, @border_color 9%, @border_color 18%, transparent 18%),
-		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @control_bg 72%),
-		linear-gradient(245deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @control_bg 72%);
+		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @bg_color 72%),
+		linear-gradient(245deg, @bg_color 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @bg_color 72%);
 	background-size: 11px 11px;
 	background-position: center center;
 	background-repeat: no-repeat;
@@ -514,8 +514,8 @@ toolbar combobox arrow, toolbar combobox entry + button arrow {
 
 toolbar combobox button:hover arrow, toolbar combobox entry + button:hover arrow {
 	background: linear-gradient(@shadow 9%, @border_color 9%, @border_color 18%, transparent 18%),
-		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @hover_bg 72%),
-		linear-gradient(245deg, @control_bg 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg 72%);
+		linear-gradient(-245deg, transparent 66%, @illumination 66%, @illumination 72%, @hover_bg_color 72%),
+		linear-gradient(245deg, @bg_color 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg_color 72%);
 	background-size: 11px 11px;
 	background-position: center center;
 	background-repeat: no-repeat;
@@ -523,8 +523,8 @@ toolbar combobox button:hover arrow, toolbar combobox entry + button:hover arrow
 
 toolbar combobox button:checked arrow {
 	background: linear-gradient(@illumination 11%, transparent 11%),
-                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @pressed_bg 72%),
-                linear-gradient(245deg, @pressed_bg 66%, @illumination 66%, @illumination 72%, @pressed_bg 72%);
+                linear-gradient(-245deg, transparent 62%,  @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @active_bg_color 72%),
+                linear-gradient(245deg, @active_bg_color 66%, @illumination 66%, @illumination 72%, @active_bg_color 72%);
 	background-size: 11px 11px;
 	background-position: center center;
 	background-repeat: no-repeat;
@@ -540,9 +540,9 @@ menuitem arrow:dir(rtl) {
 
 expander arrow, menuitem arrow:dir(ltr) {
         background:
-                linear-gradient(25deg, transparent 66%, @illumination 66%, @illumination 72%, @control_bg 72%),
-                linear-gradient(155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @control_bg 72%),
-                linear-gradient(-90deg, @control_bg 89%, @illumination 89%);
+                linear-gradient(25deg, transparent 66%, @illumination 66%, @illumination 72%, @bg_color 72%),
+                linear-gradient(155deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 62%, @border_color 72%, @bg_color 72%),
+                linear-gradient(-90deg, @bg_color 89%, @illumination 89%);
 	background-size: 10px 10px;
 	background-position: center center;
 	background-repeat: no-repeat;
@@ -552,9 +552,9 @@ expander arrow, menuitem arrow:dir(ltr) {
 
 menuitem:hover > arrow:dir(ltr) {
         background:
-                linear-gradient(25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg 72%),
-                linear-gradient(155deg, transparent 66%, @illumination 66%, @illumination 72%, @hover_bg 72%),
-                linear-gradient(-90deg, @control_bg 80%, @border_color 80%, @border_color 89%, @shadow 89%);
+                linear-gradient(25deg, transparent 62%, @shadow 62%, @shadow 66%, @border_color 66%, @border_color 72%, @hover_bg_color 72%),
+                linear-gradient(155deg, transparent 66%, @illumination 66%, @illumination 72%, @hover_bg_color 72%),
+                linear-gradient(-90deg, @bg_color 80%, @border_color 80%, @border_color 89%, @shadow 89%);
 	background-size: 10px 10px;
 	background-position: center center;
 	background-repeat: no-repeat;
@@ -652,14 +652,14 @@ scrollbar.horizontal button.down:checked {
 /* Uncomment for Red Hat 6-style launcher tiles */
 /*#applicationmenu-button, #launcher-arrow {
 	border-color: @shadow @border_color @border_color @shadow;
-	box-shadow: 1px 1px 0 0 @control_bg inset, -1px -1px 0 0 shade(@shadow, 0.7) inset;
+	box-shadow: 1px 1px 0 0 @bg_color inset, -1px -1px 0 0 shade(@shadow, 0.7) inset;
 	background: url("RandomGimpMud.png");
 	background-size: 100% 100%;
 
 }
 
 #applicationmenu-button:checked, #launcher-arrow:active {
-	box-shadow: 1px 1px 0 0 @border_color inset, -1px -1px 0 0 @control_bg inset;
+	box-shadow: 1px 1px 0 0 @border_color inset, -1px -1px 0 0 @bg_color inset;
 }
 
 #applicationmenu-button {
