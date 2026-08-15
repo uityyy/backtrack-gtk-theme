@@ -26,8 +26,8 @@
 
 /* Text and background color */
 /* Node: do not style .dialog-vbox or you will break xfce4-screenshooter */
-.background, button, buttonbox, calendar.header, frame, menu,
-menubar, notebook, paned, slider, tab:checked, .toolbar {
+.background, button, buttonbox, calendar.header, frame, headerbar,
+menu, menubar, notebook, paned, slider, tab:checked, .toolbar {
 	color: @fg_color;
 	background-color: @bg_color;
 }
